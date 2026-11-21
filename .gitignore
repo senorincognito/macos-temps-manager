@@ -1,0 +1,5 @@
+.build/
+TempMonitor.app/
+.DS_Store
+*.xcodeproj
+.swiftpm/
