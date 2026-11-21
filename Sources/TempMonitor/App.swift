@@ -2,6 +2,7 @@ import SwiftUI
 
 @main
 struct TempMonitorApp: App {
+    @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @StateObject private var monitor = Monitor()
     @StateObject private var procs = ProcessMonitor()
     @StateObject private var login = LoginItem()

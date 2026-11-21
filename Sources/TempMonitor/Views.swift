@@ -32,6 +32,7 @@ final class UIState: ObservableObject {
 
 struct ContentView: View {
     @EnvironmentObject var monitor: Monitor
+    @Environment(\.openWindow) private var openWindow
     @StateObject private var ui = UIState()
 
     var body: some View {
@@ -66,6 +67,7 @@ struct ContentView: View {
             }
         }
         .frame(minWidth: 720, minHeight: 500)
+        .onAppear { AppDelegate.openMainWindow = { openWindow(id: "main") } }
     }
 }
 
@@ -271,8 +273,7 @@ struct MenuBarView: View {
         }
         Divider()
         Button("Open Monitor") {
-            openWindow(id: "main")
-            NSApp.activate(ignoringOtherApps: true)
+            AppDelegate.showMainWindow()
         }
         Toggle("Launch at Login", isOn: Binding(get: { login.isEnabled }, set: { login.set($0) }))
         if let e = login.error { Text(e) }
